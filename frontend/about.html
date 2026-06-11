@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About Us – SmartPredict</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navbar – Consistent with other pages */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)),
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=1974') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 5%;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* About Sections */
+        .about-section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 3rem;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .mission-text h3 {
+            font-size: 1.8rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .mission-text p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .mission-icon {
+            text-align: center;
+            font-size: 6rem;
+            color: #3b82f6;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .works-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .works-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .works-card i {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .works-card h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .works-card p {
+            color: #64748b;
+        }
+
+        /* Team Section */
+        .team {
+            text-align: center;
+            background: #f8fafc;
+            padding: 3rem;
+            border-radius: 16px;
+            margin-bottom: 4rem;
+        }
+
+        .team-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            justify-content: center;
+        }
+
+        .team-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            margin: 0 auto;
+        }
+
+        .team-info h3 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info p {
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .mission-content { grid-template-columns: 1fr; text-align: center; }
+            .team-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-home"></i> SmartPredict
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="predict.html">Predict</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About SmartPredict</h1>
+            <p>SmartPredict is an advanced real-estate analytics platform that leverages Machine Learning to provide highly accurate property valuations. Built on the comprehensive California Housing Dataset, our system analyzes complex features like median income, housing age, and location proximity to deliver data-driven price forecasts with industrial-grade precision.</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <!-- Mission -->
+        <div class="mission">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h3>Our Mission</h3>
+                    <p> Our mission is to simplify real estate decision-making through technology. As an MCA final year project, we aim to bridge the gap between raw data and actionable insights. By utilizing sophisticated regression models trained on the California real estate market, we empower buyers and investors with reliable predictions to navigate the housing landscape with confidence.</p>
+                
+                </div>
+                <div class="mission-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <h2 class="section-title">How SmartPredict Works</h2>
+        <div class="how-it-works">
+            <div class="works-card">
+                <i class="fas fa-database"></i>
+                <h3>Data Collection</h3>
+                <p>We use real estate datasets like California Housing, enriched with Indian market trends, to train our models on key features like location, size, and amenities.</p>
+            </div>
+            <div class="works-card">
+                <i class="fas fa-brain"></i>
+                <h3>ML Prediction</h3>
+                <p>Powered by scikit-learn's Linear Regression and advanced algorithms, we analyze inputs to generate precise price estimates in seconds.</p>
+            </div>
+            <div class="works-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Instant Insights</h3>
+                <p>Get not just a number, but actionable advice on factors influencing your property's value – all in Indian Rupees for relevance.</p>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="team">
+            <h3 class="section-title">Meet the Creator</h3>
+            <div class="team-content">
+                <div class="team-photo">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Gopike & Parul</h3>
+                    <p>MCA Final Year Student</p>
+                    <p>DAV Institute  of Engineering and technology,Jalandhar </p>
+                    <p>As the sole developer of this project, I've poured my skills in Python, Flask, and machine learning into creating a tool that's both innovative and user-friendly. Excited for what's next!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0f172a; color: #cbd5e1; text-align: center; padding: 2rem 5%;">
+        <p>&copy; 2026 SmartPredict – House Price Prediction System 🏘️ | MCA Final  year project</p>
+    </footer>
+
+    <script>
+        // Simple scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 1)';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+    </script>
+
+</body>
+</html>

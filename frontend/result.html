@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Prediction Result – SmartPredict</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    
+    <style>
+        body { 
+            font-family:'Poppins',sans-serif; 
+            background:linear-gradient(135deg,#0f172a,#1e293b); 
+            color:white; 
+            min-height:100vh; 
+            display:flex; 
+            flex-direction:column; 
+            align-items:center; 
+            justify-content:center; 
+            text-align:center; 
+        }
+        header { 
+            position:fixed; top:0; width:100%; background:rgba(15,23,42,0.98); 
+            backdrop-filter:blur(10px); z-index:1000; 
+        }
+        nav { 
+            max-width:1200px; margin:0 auto; padding:1rem 5%; 
+            display:flex; justify-content:space-between; align-items:center; 
+        }
+        .logo { font-size:1.7rem; font-weight:700; color:#60a5fa; display:flex; align-items:center; gap:0.5rem; }
+        .nav-links a { color:#e2e8f0; text-decoration:none; font-weight:500; margin-left:2rem; }
+        .nav-links a:hover { color:#60a5fa; }
+
+        .result-container { 
+            background:rgba(255,255,255,0.97); 
+            color:#0f172a; 
+            border-radius:20px; 
+            box-shadow:0 20px 60px rgba(0,0,0,0.35); 
+            padding:50px 40px; 
+            max-width:580px; 
+            width:90%; 
+            animation:popIn 0.8s ease-out; 
+        }
+        @keyframes popIn { 
+            0% { opacity:0; transform:scale(0.85); } 
+            100% { transform:scale(1); } 
+        }
+        .icon-circle { 
+            width:100px; height:100px; 
+            background:linear-gradient(135deg,#3b82f6,#60a5fa); 
+            border-radius:50%; 
+            display:flex; align-items:center; justify-content:center; 
+            margin:0 auto 1.8rem; 
+            box-shadow:0 10px 30px rgba(59,130,246,0.4); 
+        }
+        .icon-circle i { font-size:3.8rem; color:white; }
+        h2 { font-size:2.2rem; color:#0f172a; margin-bottom:1rem; }
+        
+        .price { 
+            font-size:3.8rem; 
+            font-weight:700; 
+            margin:1.5rem 0 2rem; 
+            background:linear-gradient(90deg,#10b981,#34d399); 
+            -webkit-background-clip:text; 
+            background-clip:text; 
+            -webkit-text-fill-color:transparent; 
+            color:transparent; 
+        }
+        .details { 
+            font-size:1.1rem; 
+            color:#475569; 
+            margin-bottom:2.5rem; 
+            line-height:1.7; 
+        }
+        .back-btn { 
+            background:linear-gradient(135deg,#3b82f6,#60a5fa); 
+            color:white; 
+            padding:16px 40px; 
+            border-radius:50px; 
+            text-decoration:none; 
+            font-size:1.15rem; 
+            font-weight:600; 
+            transition:all 0.4s; 
+        }
+        .back-btn:hover { transform:translateY(-5px); }
+        footer { margin-top:auto; padding:2rem 0; font-size:0.95rem; color:#94a3b8; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo"><i class="fas fa-home"></i> SmartPredict</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="predict.html">Predict Again</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="result-container">
+        <div class="icon-circle">
+            <i class="fas fa-rupee-sign"></i>
+        </div>
+
+        <h2>Your Estimated House Price</h2>
+        
+        <div class="price" id="priceDisplay">₹ --</div>
+
+        <div class="details">
+            Based on the details provided, this is the most accurate estimate for your property.
+        </div>
+
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+
+   <footer style="background: #0f172a; color: #cbd5e1; text-align: center; padding: 2rem 5%;">
+        <p>&copy; 2026 SmartPredict – House Price Prediction System 🏘️ | MCA Final  year project</p>
+    </footer>
+
+    <script>
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const priceParam = urlParams.get('price');
+
+        console.log("🔍 URL se price mila:", priceParam);   
+
+        if (priceParam && !isNaN(priceParam)) {
+            const formattedPrice = Number(priceParam).toLocaleString('en-IN');
+            document.getElementById('priceDisplay').textContent = '₹' + formattedPrice;
+            console.log("✅ Price successfully displayed:", formattedPrice);
+        } 
+        else {
+            document.getElementById('priceDisplay').textContent = 'Error: No price received';
+            document.getElementById('priceDisplay').style.color = '#ef4444';
+            console.log("❌ Price parameter missing in URL");
+        }
+    </script>
+
+</body>
+</html>

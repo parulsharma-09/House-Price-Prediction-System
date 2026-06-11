@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Predict House Price – SmartPredict</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    
+    <style>
+        body { font-family:'Poppins',sans-serif; background:linear-gradient(135deg,#f0f4f8,#d9e2ec); color:#1e293b; min-height:100vh; display:flex; flex-direction:column; }
+        header { position:fixed; top:0; width:100%; background:rgba(15,23,42,0.95); backdrop-filter:blur(10px); z-index:1000; }
+        nav { max-width:1200px; margin:0 auto; padding:1rem 5%; display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-size:1.7rem; font-weight:700; color:#60a5fa; display:flex; align-items:center; gap:0.5rem; }
+        .nav-links a { color:#e2e8f0; text-decoration:none; font-weight:500; margin-left:2rem; transition:color 0.3s; }
+        .nav-links a:hover { color:#60a5fa; }
+        .main-content { flex:1; display:flex; align-items:center; justify-content:center; padding:120px 5% 60px; }
+        .form-container { background:white; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:40px; max-width:520px; width:100%; }
+        h2 { text-align:center; color:#0f172a; margin-bottom:1.8rem; font-size:2rem; font-weight:600; }
+        label { display:block; margin:1.2rem 0 0.5rem; font-weight:500; color:#334155; }
+        input, select { width:100%; padding:14px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; }
+        input:focus, select:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.15); }
+        button { width:100%; background:linear-gradient(135deg,#3b82f6,#60a5fa); color:white; border:none; padding:16px; font-size:1.1rem; font-weight:600; border-radius:8px; cursor:pointer; margin-top:2rem; transition:all 0.3s; }
+        button:hover { transform:translateY(-3px); box-shadow:0 10px 25px rgba(59,130,246,0.4); }
+        #result { margin-top:2.5rem; padding:1.5rem; border-radius:10px; font-size:1.4rem; font-weight:600; text-align:center; display:none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo"><i class="fas fa-home"></i> SmartPredict</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="form-container">
+            <h2>House Price Predictor 🏘️</h2>
+            <form id="predictionForm">
+                <label for="longitude">Longitude</label>
+                <input type="number" step="any" id="longitude" required placeholder="e.g., -122.23">
+
+                <label for="latitude">Latitude</label>
+                <input type="number" step="any" id="latitude" required placeholder="e.g., 37.88">
+
+                <label for="median_income">Median Income</label>
+                <input type="number" step="any" id="median_income" required placeholder="e.g., 8.3252">
+
+                <label for="housing_median_age">Housing Median Age</label>
+                <input type="number" step="any" id="housing_median_age" required  placeholder="e.g., 41">
+
+                <label for="total_rooms">Total Rooms</label>
+                <input type="number" step="any" id="total_rooms" required placeholder="e.g., 880">
+
+                <label for="total_bedrooms">Total Bedrooms</label>
+                <input type="number" step="any" id="total_bedrooms" required placeholder="e.g., 129">
+
+                <label for="population">Population</label>
+                <input type="number" step="any" id="population" required placeholder="e.g., 322">
+
+                <label for="households">Households</label>
+                <input type="number" step="any" id="households" required placeholder="e.g., 126">
+
+                <label for="ocean_proximity">Ocean Proximity</label>
+                <select id="ocean_proximity" required>
+                    <option value="">Select Proximity</option>
+                    <option value="<1H OCEAN">&lt;1H OCEAN</option>
+                    <option value="INLAND">INLAND</option>
+                    <option value="NEAR OCEAN">NEAR OCEAN</option>
+                    <option value="NEAR BAY">NEAR BAY</option>
+                </select>
+
+                <button type="submit" id="submitBtn">Predict Price</button>
+            </form>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('predictionForm');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = {
+                longitude: parseFloat(document.getElementById('longitude').value),
+                latitude: parseFloat(document.getElementById('latitude').value),
+                median_income: parseFloat(document.getElementById('median_income').value),
+                housing_median_age: parseFloat(document.getElementById('housing_median_age').value),
+                total_rooms: parseFloat(document.getElementById('total_rooms').value),
+                total_bedrooms: parseFloat(document.getElementById('total_bedrooms').value),
+                population: parseFloat(document.getElementById('population').value),
+                households: parseFloat(document.getElementById('households').value),
+                ocean_proximity: document.getElementById('ocean_proximity').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+
+                // Convert to Indian Rupees and redirect
+                const priceInINR = Math.round(result.predicted_price * 85);
+                window.location.href = `result.html?price=${priceInINR}`;
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: ' + error.message + '\n\nMake sure backend is running on localhost:5000');
+            }
+        });
+    </script>
+</body>
+</html>
