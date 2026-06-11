@@ -1,3 +1,4 @@
+import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import pickle
@@ -48,5 +49,9 @@ def predict():
     except Exception as e:
         print("Prediction Error:", e)
         return jsonify({'error': str(e)}), 500
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000))
+    )
